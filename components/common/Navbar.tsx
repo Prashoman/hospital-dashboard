@@ -13,29 +13,34 @@ import {
 } from "../ui/dropdown-menu";
 
 export default function Navbar() {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return (
+        localStorage.getItem("darkMode") === "true" ||
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+      );
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
-    // Check if dark mode is already set in localStorage or system preference
-    const darkMode =
-      localStorage.getItem("darkMode") === "true" ||
-      window.matchMedia("(prefers-color-scheme: dark)").matches;
-    setIsDark(darkMode);
-    if (darkMode) {
-      document.documentElement.classList.add("dark");
+    try {
+      localStorage.setItem("darkMode", String(isDark));
+    } catch {
+      // ignore storage errors (private mode, blocked storage, etc.)
     }
-  }, []);
 
-  const toggleTheme = () => {
-    const newDarkMode = !isDark;
-    setIsDark(newDarkMode);
-    localStorage.setItem("darkMode", String(newDarkMode));
-
-    if (newDarkMode) {
+    if (isDark) {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
     }
+  }, [isDark]);
+
+  const toggleTheme = () => {
+    setIsDark((v) => !v);
   };
 
   const handleLogout = () => {

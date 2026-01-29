@@ -11,6 +11,7 @@ import {
   ChevronDown,
   Menu,
   X,
+  Building,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -28,6 +29,38 @@ const menuItems: MenuItem[] = [
     label: "Dashboard",
     icon: <LayoutDashboard className="w-5 h-5" />,
     href: "/dashboard",
+  },
+  {
+    id: "specialists",
+    label: "Specialists",
+    icon: <Users className="w-5 h-5" />,
+    href: "/dashboard/specialists",
+  },
+  {
+    id: "departments",
+    label: "Departments",
+    icon: <Building className="w-5 h-5" />,
+    href: "/dashboard/department",
+  },
+  {
+    id: "doctors",
+    label: "Doctors",
+    icon: <Users className="w-5 h-5" />,
+    href: "/dashboard/doctors",
+    submenu: [
+      {
+        id: "all-doctors",
+        label: "All Doctors",
+        icon: <Users className="w-4 h-4" />,
+        href: "/dashboard/doctors",
+      },
+      {
+        id: "add-doctor",
+        label: "Add Doctor",
+        icon: <Users className="w-4 h-4" />,
+        href: "/dashboard/doctors/add",
+      },
+    ],
   },
   {
     id: "patients",
@@ -165,7 +198,7 @@ export default function SideBar() {
         </div>
 
         {/* Navigation Menu */}
-        <nav className="p-4 space-y-2 overflow-y-auto h-[calc(100%-120px)]">
+        <nav className="p-4 space-y-2 overflow-y-auto h-[calc(100%-120px)] scrollbar-hide">
           {renderMenuItems(menuItems)}
         </nav>
 
